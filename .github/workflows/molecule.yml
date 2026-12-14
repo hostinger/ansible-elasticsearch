@@ -26,8 +26,7 @@ jobs:
   #        run: ansible-lint
   #
   molecule:
-    # Fork PRs on this public repo must not run on self-hosted runners.
-    runs-on: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'fireactions-c2-m4' || 'ubuntu-latest' }}
+    runs-on: github-public-c2-m8
     #    needs: lint
     strategy:
       fail-fast: false
